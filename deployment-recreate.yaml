@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-petclinic-rest-recreate
+  labels:
+    app: spring-petclinic-rest-recreate
+spec:
+  replicas: 4
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: spring-petclinic-rest-recreate
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: spring-petclinic-rest-recreate
+    spec:
+      containers:
+        - name: spring-petclinic-rest
+          image: docker.io/springcommunity/spring-petclinic-rest:3.2.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 9966
+              protocol: TCP
